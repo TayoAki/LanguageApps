@@ -62,6 +62,8 @@ function distractors(item: Item, pools: Item[][], n: number, rng: Rng, extra?: (
 interface Ctx {
   rng: Rng;
   pools: Item[][];
+  /** Items the learner has met by this point (word-tile distractors come only from these). */
+  known?: Item[];
   opts: GenOptions;
 }
 
@@ -124,7 +126,8 @@ function build(item: Item, c: Ctx): BuildExercise | null {
   const answer = tokensOf(item);
   if (answer.length < 2) return null;
   const inAnswer = new Set(answer.map(norm));
-  const candidates = c.pools.flat().filter((p) => p.id !== item.id).flatMap((p) => tokensOf(p));
+  const source = c.known && c.known.length >= 3 ? c.known : c.pools.flat();
+  const candidates = source.filter((p) => p.id !== item.id).flatMap((p) => tokensOf(p));
   const seen = new Set<string>();
   const extra: string[] = [];
   for (const t of shuffle(candidates, c.rng)) {
@@ -206,7 +209,7 @@ function poolsFor(index: CourseIndex, lesson: Lesson): Item[][] {
 /** Build the step sequence for one lesson. */
 export function buildLessonSteps(lesson: Lesson, index: CourseIndex, opts: GenOptions): Step[] {
   const rng = mulberry32(opts.seed);
-  const c: Ctx = { rng, pools: poolsFor(index, lesson), opts };
+  const c: Ctx = { rng, pools: poolsFor(index, lesson), known: itemsUpTo(index, lesson.id), opts };
   const steps: Step[] = [];
   let n = 0;
   const key = () => `s${n++}`;
@@ -268,7 +271,7 @@ export function buildLessonSteps(lesson: Lesson, index: CourseIndex, opts: GenOp
 /** Practice: one exercise per item (no intro cards), then a match round. */
 export function buildPracticeSteps(items: Item[], learned: Item[], index: CourseIndex, opts: GenOptions): Step[] {
   const rng = mulberry32(opts.seed);
-  const c: Ctx = { rng, pools: [learned, index.itemOrder], opts };
+  const c: Ctx = { rng, pools: [learned, index.itemOrder], known: learned, opts };
   const steps: Step[] = [];
   let n = 0;
   for (const item of items) {

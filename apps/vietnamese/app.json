@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Đi Thôi",
+    "slug": "vietnamese",
+    "version": "1.0.0",
+    "scheme": "dithoi",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FFF8F5",
+    "ios": {
+      "bundleIdentifier": "com.tayoaki.vietnamese",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false },
+      "privacyManifests": {
+        "NSPrivacyAccessedAPITypes": [
+          { "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults", "NSPrivacyAccessedAPITypeReasons": ["CA92.1"] }
+        ]
+      }
+    },
+    "android": {
+      "package": "com.tayoaki.vietnamese",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#F0457A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": { "favicon": "./assets/favicon.png", "bundler": "metro" },
+    "plugins": [
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 200, "resizeMode": "contain", "backgroundColor": "#D93468" }],
+      "expo-font",
+      ["expo-audio", { "recordAudioAndroid": false, "enableBackgroundPlayback": false }],
+      ["expo-notifications", { "color": "#D93468" }]
+    ]
+  }
+}

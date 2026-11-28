@@ -191,7 +191,7 @@ export function LessonCompleteScreen({ navigation }: RootScreenProps<'LessonComp
           <FadeUp delay={320}>
             <Card style={{ gap: 8, borderColor: withAlpha(t.colors.accent, 0.7), backgroundColor: withAlpha(t.colors.accent, 0.1) }}>
               <Txt variant="label">💬 Today’s mission</Txt>
-              <Txt variant="h3">{fillTemplate(mission.prompt, { person })}</Txt>
+              <Txt variant="h3">{fillTemplate(mission.prompt, { person, title: motivation?.title ?? person })}</Txt>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                 <View style={{ flex: 1 }}>
                   <TargetText text={missionItem.text} roman={missionItem.roman} size="md" center={false} />

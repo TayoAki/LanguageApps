@@ -297,6 +297,11 @@ export interface Motivation {
   shareLine: string;
   /** Fills `{person}` in missions, e.g. "your Lola". */
   person: string;
+  /**
+   * How the learner addresses that person in the target language, e.g. "Má", "Lola", "Teta".
+   * Fills `{title}` in missions; falls back to `person`.
+   */
+  title?: string;
 }
 
 export interface CopyConfig {
@@ -378,6 +383,8 @@ export interface GradeResult {
   correct: boolean;
   /** Correct answer text, shown when the learner got it wrong. */
   answer?: string;
+  /** Target-language text for the feedback sheet's audio button. */
+  say?: string;
   /** True for steps that are not graded (intro cards). */
   ungraded?: boolean;
 }

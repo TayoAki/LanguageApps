@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BackHandler, ScrollView, Text, View } from 'react-native';
+import { BackHandler, Platform, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useApp } from '../AppContext';
@@ -98,6 +98,7 @@ export function LessonScreen({ route, navigation }: RootScreenProps<'Lesson'>) {
 
   // Android back button asks before leaving.
   useEffect(() => {
+    if (Platform.OS !== 'android') return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       setConfirmExit(true);
       return true;
@@ -213,7 +214,7 @@ export function LessonScreen({ route, navigation }: RootScreenProps<'Lesson'>) {
         title: r.correct ? cheer : pickLine(config.copy.encouragements, 'Not quite. You’ve got this.'),
         answer: r.answer,
         explain: s.kind === 'exercise' ? s.exercise.explain : undefined,
-        say: stepSay(s),
+        say: r.say ?? stepSay(s),
       });
     },
     [config, isGradedMode, next],

@@ -140,7 +140,7 @@ function MissionCard({ onDidIt }: { onDidIt: () => void }) {
             {isToday ? 'Today’s mission' : 'Mission check-in'}
           </Txt>
         </View>
-        <Txt variant="h3">{isToday ? fillTemplate(mission.prompt, { person }) : `Did you get to use this with ${person}?`}</Txt>
+        <Txt variant="h3">{isToday ? fillTemplate(mission.prompt, { person, title: motivation?.title ?? person }) : `Did you get to use this with ${person}?`}</Txt>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <View style={{ flex: 1 }}>
             <TargetText text={item.text} roman={item.roman} size="md" center={false} />

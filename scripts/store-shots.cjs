@@ -28,7 +28,12 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
   let i = 0;
   for (const s of spec.shots) {
     i += 1;
-    const file = path.join(rawDir, s.file);
+    // `file` may be an exact name or a screen label such as "home" or "lesson-custom".
+    let file = path.join(rawDir, s.file);
+    if (!fs.existsSync(file)) {
+      const hit = fs.readdirSync(rawDir).find((f) => f.endsWith(`-${s.file}.png`));
+      if (hit) file = path.join(rawDir, hit);
+    }
     if (!fs.existsSync(file)) {
       console.warn('missing', file);
       continue;

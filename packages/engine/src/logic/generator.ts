@@ -268,8 +268,11 @@ export function buildLessonSteps(lesson: Lesson, index: CourseIndex, opts: GenOp
   return steps;
 }
 
-/** Practice: one exercise per item (no intro cards), then a match round. */
-export function buildPracticeSteps(items: Item[], learned: Item[], index: CourseIndex, opts: GenOptions): Step[] {
+/**
+ * Practice: one exercise per item (no intro cards), up to two hand-written exercises
+ * from the lessons those items came from, then a match round.
+ */
+export function buildPracticeSteps(items: Item[], learned: Item[], index: CourseIndex, opts: GenOptions, extra: Exercise[] = []): Step[] {
   const rng = mulberry32(opts.seed);
   const c: Ctx = { rng, pools: [learned, index.itemOrder], known: learned, opts };
   const steps: Step[] = [];
@@ -278,6 +281,9 @@ export function buildPracticeSteps(items: Item[], learned: Item[], index: Course
     const makers = shuffle([recognition, production, listen, picture, build], rng);
     const e = firstOf(...makers.map((m) => m(item, c)));
     if (e) steps.push({ kind: 'exercise', key: `p${n++}`, exercise: e });
+  }
+  for (const e of sample(extra.filter((x) => x.type !== 'speak'), Math.min(2, extra.length), rng)) {
+    steps.push({ kind: 'exercise', key: `p${n++}`, exercise: e });
   }
   const m = match(items, c);
   if (m) steps.push({ kind: 'exercise', key: `p${n++}`, exercise: m });

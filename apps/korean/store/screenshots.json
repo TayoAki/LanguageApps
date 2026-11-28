@@ -1,0 +1,12 @@
+{
+  "background": "#E0284F",
+  "background2": "#3B4CCA",
+  "text": "#FFFFFF",
+  "shots": [
+    { "file": "home", "caption": "Your first Korean in 3 minutes", "sub": "A real phrase to use today, every day" },
+    { "file": "lesson-custom", "caption": "Build Hangul blocks by sound", "sub": "Read Korean letters in your first week" },
+    { "file": "lesson-intro", "caption": "One sentence, three listeners", "sub": "Casual, polite or formal: always know which" },
+    { "file": "lesson-complete", "caption": "Real K-drama lines, explained", "sub": "Learn what people actually say" },
+    { "file": "streak-celebration", "caption": "Free. No ads. No account.", "sub": "No hearts, no energy limits, no paywall" }
+  ]
+}

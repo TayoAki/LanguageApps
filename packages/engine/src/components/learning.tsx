@@ -325,7 +325,7 @@ export function RegisterTag({ register }: { register?: Item['register'] }) {
   const m = map[register];
   return (
     <View style={{ alignSelf: 'center', paddingHorizontal: 10, paddingVertical: 3, borderRadius: 10, backgroundColor: withAlpha(m.color, 0.14) }}>
-      <Text style={{ fontFamily: t.fonts.heavy, fontSize: 12, color: shade(m.color, -0.3), letterSpacing: 0.8 }}>{m.label.toUpperCase()}</Text>
+      <Text style={{ fontFamily: t.fonts.heavy, fontSize: 12, color: shade(m.color, -0.5), letterSpacing: 0.8 }}>{m.label.toUpperCase()}</Text>
     </View>
   );
 }

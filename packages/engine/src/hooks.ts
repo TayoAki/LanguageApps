@@ -70,6 +70,11 @@ export function usePhraseOfTheDay(): Item | null {
   }, [index, today, srs]);
 }
 
+/** "your partner" → "my partner", for first-person sentences on share cards. */
+export function firstPerson(person: string): string {
+  return person.replace(/\byour\b/g, 'my').replace(/\bYour\b/g, 'My');
+}
+
 export function pickLine(lines: string[], fallback: string): string {
   if (!lines.length) return fallback;
   return lines[Math.floor(Math.random() * lines.length)];

@@ -6,7 +6,7 @@ import { useApp } from '../AppContext';
 import { haptic } from '../audio/audio';
 import { Header } from '../components/Header';
 import { Button, Txt } from '../components/primitives';
-import { useMotivation, usePhraseOfTheDay, useStreakView } from '../hooks';
+import { firstPerson, useMotivation, usePhraseOfTheDay, useStreakView } from '../hooks';
 import type { RootScreenProps, ShareKind } from '../navigation/types';
 import { shareCard, shareText } from '../share/shareActions';
 import { CARD_H, CARD_W, InviteCard, LessonCard, PhraseCard, StreakCard, WinCard } from '../share/cards';
@@ -50,7 +50,7 @@ export function ShareScreen({ route }: RootScreenProps<'Share'>) {
 
     if (params.kind === 'win' && lastWin) {
       const it = index.items[lastWin.itemId];
-      const person = motivation?.person ?? 'someone I love';
+      const person = motivation ? firstPerson(motivation.person) : 'someone I love';
       list.push({
         key: 'win',
         label: 'Win',

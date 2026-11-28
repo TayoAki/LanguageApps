@@ -52,7 +52,10 @@ export function LessonScreen({ route, navigation }: RootScreenProps<'Lesson'>) {
         const srs = useProgress.getState().srs;
         const ids = practiceItems(srs, dayKey(), 8);
         const learned = Object.keys(srs).map((id) => index.items[id]).filter(Boolean);
-        return buildPracticeSteps(ids.map((id) => index.items[id]).filter(Boolean), learned, index, gen);
+        const done = useProgress.getState().completed;
+        const sourceLessons = new Set(ids.map((id) => index.itemLesson[id]).filter((lid) => lid && done[lid]));
+        const authored = [...sourceLessons].flatMap((lid) => index.lessons[lid]?.lesson.exercises ?? []);
+        return buildPracticeSteps(ids.map((id) => index.items[id]).filter(Boolean), learned, index, gen, authored);
       }
       case 'placement':
         return buildCheckSteps(units.slice(0, Math.min(5, units.length)), 0, index, gen, 2);

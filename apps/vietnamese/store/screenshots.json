@@ -1,0 +1,12 @@
+{
+  "background": "#D93468",
+  "background2": "#A81F4C",
+  "text": "#FFFFFF",
+  "shots": [
+    { "file": "home", "caption": "Talk to family, Saigon style", "sub": "A real phrase to use with Ba and Má every day" },
+    { "file": "lesson-intro", "caption": "Con, em, anh, chị: made simple", "sub": "Southern words first, with the Hanoi version beside them" },
+    { "file": "lesson-custom", "caption": "Train your ear for tones", "sub": "Hear it, see the pitch, pick the mark" },
+    { "file": "lesson-complete", "caption": "One phrase to use today", "sub": "Every lesson ends with a real-life mission" },
+    { "file": "streak-celebration", "caption": "Free. No ads. No account.", "sub": "No hearts, no energy limits, no paywall" }
+  ]
+}

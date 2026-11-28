@@ -35,7 +35,7 @@ export function IntroCard({ item, isNew = true }: { item: Item; isNew?: boolean 
       <PopIn>
         <Card style={{ alignItems: 'center', paddingVertical: 24, gap: 14 }}>
           {item.emoji && !config.renderTarget ? <Text style={{ fontSize: 64 }}>{item.emoji}</Text> : null}
-          <ItemTarget item={item} variant="hero" />
+          <ItemTarget item={item} variant="hero" context="intro" />
           <RegisterTag register={item.register} />
           {say ? <SpeakerButton text={say} size="md" slowToo /> : null}
           {item.variants?.length ? (

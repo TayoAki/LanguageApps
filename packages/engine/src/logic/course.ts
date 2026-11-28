@@ -19,6 +19,8 @@ export interface CourseIndex {
   lessonOrder: LessonRef[];
   /** Items in the order they are introduced. */
   itemOrder: Item[];
+  /** First item with this exact text (for romanizing options). */
+  byText: Record<string, Item>;
 }
 
 export function indexCourse(course: Course): CourseIndex {
@@ -27,6 +29,7 @@ export function indexCourse(course: Course): CourseIndex {
   const lessons: Record<string, LessonRef> = {};
   const lessonOrder: LessonRef[] = [];
   const itemOrder: Item[] = [];
+  const byText: Record<string, Item> = {};
   let order = 0;
   course.units.forEach((unit, unitIndex) => {
     unit.lessons.forEach((lesson, lessonIndex) => {
@@ -38,11 +41,12 @@ export function indexCourse(course: Course): CourseIndex {
           items[item.id] = item;
           itemLesson[item.id] = lesson.id;
           itemOrder.push(item);
+          if (!byText[item.text]) byText[item.text] = item;
         }
       }
     });
   });
-  return { course, items, itemLesson, lessons, lessonOrder, itemOrder };
+  return { course, items, itemLesson, lessons, lessonOrder, itemOrder, byText };
 }
 
 export interface CompletionState {

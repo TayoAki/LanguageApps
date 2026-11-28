@@ -226,7 +226,6 @@ export const unit3: Unit = {
           text: 'Tô satisfeito.',
           meaning: 'I’m full.',
           emoji: '😮‍💨',
-          register: 'casual',
           note: 'The polite way to say you’re full. Women say “Tô satisfeita.”',
           variants: [{ label: 'If you’re a woman', text: 'Tô satisfeita.' }],
         },

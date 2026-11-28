@@ -172,8 +172,9 @@ export function Button({ title, onPress, variant = 'primary', disabled, icon, co
     secondary: { bg: c.surface, lip: c.border, fg: color ?? c.text, border: c.border },
     success: { bg: c.success, lip: shade(c.success, -0.28), fg: readableOn(c.success) },
     danger: { bg: c.danger, lip: shade(c.danger, -0.28), fg: readableOn(c.danger) },
-    ghost: { bg: 'transparent', lip: 'transparent', fg: brand },
-    white: { bg: '#FFFFFF', lip: 'rgba(0,0,0,0.14)', fg: brand },
+    // Ghost text sits on the page background, so use the darker shade for contrast.
+    ghost: { bg: 'transparent', lip: 'transparent', fg: color ?? c.primaryDark },
+    white: { bg: '#FFFFFF', lip: 'rgba(0,0,0,0.14)', fg: color ?? c.primaryDark },
   };
   const p = disabled ? { bg: c.surfaceAlt, lip: shade(c.surfaceAlt, -0.12), fg: c.textMuted, border: undefined } : palettes[variant];
   const height = small ? 44 : 56;

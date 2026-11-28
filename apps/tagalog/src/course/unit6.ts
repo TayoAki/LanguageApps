@@ -292,7 +292,7 @@ export const unit6: Unit = {
           register: 'polite',
           say: 'Saan po ang si-ar?',
           note: 'CR (said “see-ar”) means comfort room, the Filipino word for restroom.',
-          variants: [{ label: 'Also heard', text: 'Saan po ang banyo?' }],
+          variants: [{ label: 'Or', text: 'Saan po ang banyo?' }],
         },
         {
           id: 'kanan',

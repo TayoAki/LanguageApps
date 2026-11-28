@@ -22,6 +22,7 @@ export const config: AppConfig = {
   copy,
   links: { privacyUrl: 'https://tayoaki.github.io/LanguageApps/privacy/arabic.html', supportEmail: '' },
   customExercises: { 'arabizi-match': ArabiziMatch },
+  selfCompletingExercises: ['arabizi-match'],
   practiceTools: [
     {
       id: 'letter-sounds',

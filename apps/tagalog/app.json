@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Tara",
+    "slug": "tagalog",
+    "version": "1.0.0",
+    "scheme": "tara",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FFF9EF",
+    "ios": {
+      "bundleIdentifier": "com.tayoaki.tagalog",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false },
+      "privacyManifests": {
+        "NSPrivacyAccessedAPITypes": [
+          { "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults", "NSPrivacyAccessedAPITypeReasons": ["CA92.1"] }
+        ]
+      }
+    },
+    "android": {
+      "package": "com.tayoaki.tagalog",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#2A62F0",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": { "favicon": "./assets/favicon.png", "bundler": "metro" },
+    "plugins": [
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 200, "resizeMode": "contain", "backgroundColor": "#FFF9EF" }],
+      "expo-font",
+      ["expo-audio", { "recordAudioAndroid": false, "enableBackgroundPlayback": false }],
+      ["expo-notifications", { "color": "#2A62F0" }]
+    ]
+  }
+}

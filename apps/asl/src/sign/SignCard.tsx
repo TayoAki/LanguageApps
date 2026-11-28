@@ -159,6 +159,7 @@ function SignCompact({ item, mode }: { item: Item; mode: TargetMode }) {
           <SignRow compact icon="handshape" label="Handshape" text={sign.handshape} />
           <SignRow compact icon="location" label="Where" text={sign.location} />
           <SignRow compact icon="movement" label="Movement" text={sign.movement} />
+          {mode === 'display' && sign.face ? <SignRow compact icon="face" label="Face" text={sign.face} /> : null}
         </>
       ) : item.fingerspell ? (
         <FingerspellStrip word={item.fingerspell} size={34} captions={mode !== 'quiz'} style={{ justifyContent: 'flex-start' }} />

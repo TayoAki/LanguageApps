@@ -1,0 +1,12 @@
+{
+  "background": "#FF7A1A",
+  "background2": "#B5520A",
+  "text": "#FFFFFF",
+  "shots": [
+    { "file": "home", "caption": "Talk like Brazilians really talk", "sub": "A real phrase to use every day" },
+    { "file": "lesson-chip", "caption": "Say it to your sogra today", "sub": "Real conversations from family life" },
+    { "file": "lesson-intro", "caption": "Learn tô, tá, cê and pra", "sub": "The Portuguese people actually speak" },
+    { "file": "share", "caption": "Share your real-world wins", "sub": "Cards made for family group chats" },
+    { "file": "streak-celebration", "caption": "Free. No ads. No account.", "sub": "No hearts, no energy limits, no paywall" }
+  ]
+}

@@ -167,7 +167,7 @@ export const unit3: Unit = {
           emoji: '🤤',
           register: 'casual',
           note: 'Na here means “now”: I’m hungry now. To elders: “Gutom na po ako.”',
-          variants: [{ label: 'Also heard', text: 'Nagugutom na ako.' }],
+          variants: [{ label: 'Or', text: 'Nagugutom na ako.' }],
         },
         {
           id: 'kain-pa',

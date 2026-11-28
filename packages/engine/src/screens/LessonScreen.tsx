@@ -17,13 +17,14 @@ import { practiceItems } from '../logic/progress';
 import type { RootScreenProps } from '../navigation/types';
 import { useSession } from '../state/session';
 import { useProgress } from '../state/store';
-import type { GradeResult } from '../types';
+import type { GradeResult, Item } from '../types';
 import { withAlpha } from '../theme/theme';
 
 interface Feedback {
   correct: boolean;
   title: string;
   answer?: string;
+  answerItem?: Item;
   explain?: string;
   say: string | null;
 }
@@ -218,9 +219,13 @@ export function LessonScreen({ route, navigation }: RootScreenProps<'Lesson'>) {
         answer: r.answer,
         explain: s.kind === 'exercise' ? s.exercise.explain : undefined,
         say: r.say ?? stepSay(s),
+        answerItem:
+          s.kind === 'exercise' && s.exercise.type === 'choice' && s.exercise.optionItems
+            ? index.items[s.exercise.optionItems[s.exercise.answer]]
+            : undefined,
       });
     },
-    [config, isGradedMode, next],
+    [config, index, isGradedMode, next],
   );
 
   const onCheck = () => {
@@ -303,7 +308,8 @@ export function LessonScreen({ route, navigation }: RootScreenProps<'Lesson'>) {
                 />
                 <Button title="Skip for now" variant="ghost" small onPress={() => grade({ correct: true, ungraded: true })} />
               </>
-            ) : step.exercise.type === 'match' ? null : (
+            ) : step.exercise.type === 'match' ||
+              (step.exercise.type === 'custom' && (config.selfCompletingExercises ?? []).includes(step.exercise.kind)) ? null : (
               <>
                 <Button title="Check" onPress={onCheck} disabled={!canCheck || status !== 'answering'} testID="lesson-check" />
                 {step.exercise.type === 'listen' ? (
@@ -321,6 +327,7 @@ export function LessonScreen({ route, navigation }: RootScreenProps<'Lesson'>) {
           answer={feedback.answer}
           explain={feedback.explain}
           say={feedback.say}
+          answerItem={feedback.answerItem}
           onContinue={next}
           onShare={shareStep}
         />

@@ -6,13 +6,15 @@ import { canSpeak, haptic, sfx, speak } from '../audio/audio';
 import { Shake } from '../components/feedback';
 import { Txt } from '../components/primitives';
 import { mulberry32, shuffle } from '../logic/random';
+import { useProgress } from '../state/store';
 import type { MatchExercise } from '../types';
 import { withAlpha } from '../theme/theme';
 import type { ExerciseViewProps } from './types';
 
 /** Tap a target word, then its meaning. Finishes itself when every pair is matched. */
 export function MatchView({ exercise: ex, complete }: ExerciseViewProps<MatchExercise>) {
-  const { theme: t, config } = useApp();
+  const { theme: t, config, index } = useApp();
+  const romanOn = useProgress((s) => s.settings.romanization) && !!config.course.hasRomanization;
   const rng = useMemo(() => mulberry32(ex.pairs.length * 31 + ex.pairs[0][0].length), [ex]);
   const left = useMemo(() => shuffle(ex.pairs.map((p, i) => ({ text: p[0], i })), rng), [ex, rng]);
   const right = useMemo(() => shuffle(ex.pairs.map((p, i) => ({ text: p[1], i })), rng), [ex, rng]);
@@ -54,6 +56,7 @@ export function MatchView({ exercise: ex, complete }: ExerciseViewProps<MatchExe
     const isDone = done.includes(i);
     const isSel = side === 'l' ? selL === i : selR === i;
     const isBad = bad && (side === 'l' ? bad.l === i : bad.r === i);
+    const roman = side === 'l' && romanOn ? index.byText[text]?.roman : undefined;
     const border = isBad ? t.colors.danger : isSel ? t.colors.secondary : isDone ? t.colors.success : t.colors.border;
     const bg = isBad ? t.colors.dangerBg : isSel ? withAlpha(t.colors.secondary, 0.12) : isDone ? t.colors.successBg : t.colors.surface;
     return (
@@ -100,6 +103,7 @@ export function MatchView({ exercise: ex, complete }: ExerciseViewProps<MatchExe
         >
           {text}
         </Text>
+        {roman ? <Text style={{ fontFamily: t.fonts.medium, fontSize: 12, color: t.colors.textMuted, textAlign: 'center' }}>{roman}</Text> : null}
       </Pressable>
     );
   };

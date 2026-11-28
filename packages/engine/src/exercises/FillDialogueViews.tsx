@@ -29,8 +29,26 @@ function Blank({ value, status, rtl }: { value: string | null; status: StepStatu
   );
 }
 
-function OptionChips({ options, selected, answer, status, onPick, target }: { options: string[]; selected: number | null; answer: number; status: StepStatus; onPick: (i: number) => void; target: boolean }) {
+function OptionChips({
+  options,
+  romans,
+  selected,
+  answer,
+  status,
+  onPick,
+  target,
+}: {
+  options: string[];
+  romans?: string[];
+  selected: number | null;
+  answer: number;
+  status: StepStatus;
+  onPick: (i: number) => void;
+  target: boolean;
+}) {
   const { theme: t, config } = useApp();
+  const romanOn = useProgress((s) => s.settings.romanization);
+  const showRoman = !!romans && romanOn && !!config.course.hasRomanization;
   const rtl = target && !!config.course.rtl;
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
@@ -63,7 +81,10 @@ function OptionChips({ options, selected, answer, status, onPick, target }: { op
               opacity: st === 'off' ? 0.5 : 1,
             })}
           >
-            <Text style={{ fontFamily: t.fonts.bold, fontSize: 18, color: t.colors.text, writingDirection: rtl ? 'rtl' : 'ltr' }}>{o}</Text>
+            <Text style={{ fontFamily: t.fonts.bold, fontSize: 18, color: t.colors.text, writingDirection: rtl ? 'rtl' : 'ltr', textAlign: 'center' }}>{o}</Text>
+            {showRoman && romans?.[i] ? (
+              <Text style={{ fontFamily: t.fonts.medium, fontSize: 13, color: t.colors.textMuted, textAlign: 'center' }}>{romans[i]}</Text>
+            ) : null}
           </Pressable>
         );
       })}
@@ -71,8 +92,16 @@ function OptionChips({ options, selected, answer, status, onPick, target }: { op
   );
 }
 
+function useOptionRomans(options: string[], explicit?: string[]): string[] | undefined {
+  const { index } = useApp();
+  if (explicit) return explicit;
+  const found = options.map((o) => index.byText[o]?.roman ?? '');
+  return found.some(Boolean) ? found : undefined;
+}
+
 export function FillView({ exercise: ex, status, setCheck }: ExerciseViewProps<FillExercise>) {
   const { theme: t, config } = useApp();
+  const romans = useOptionRomans(ex.options, ex.optionsRoman);
   const [sel, setSel] = useState<number | null>(null);
   const rtl = !!config.course.rtl;
   useEffect(() => {
@@ -110,7 +139,7 @@ export function FillView({ exercise: ex, status, setCheck }: ExerciseViewProps<F
           </Txt>
         ) : null}
       </Card>
-      <OptionChips options={ex.options} selected={sel} answer={ex.answer} status={status} onPick={setSel} target />
+      <OptionChips options={ex.options} romans={romans} selected={sel} answer={ex.answer} status={status} onPick={setSel} target />
     </View>
   );
 }
@@ -198,6 +227,7 @@ function Bubble({ line, fill, status }: { line: DialogueLine; fill: string | nul
 
 export function DialogueView({ exercise: ex, status, setCheck }: ExerciseViewProps<DialogueExercise>) {
   const { theme: t } = useApp();
+  const romans = useOptionRomans(ex.options, ex.optionsRoman);
   const [sel, setSel] = useState<number | null>(null);
   useEffect(() => {
     setCheck(
@@ -230,7 +260,7 @@ export function DialogueView({ exercise: ex, status, setCheck }: ExerciseViewPro
           </FadeUp>
         ))}
       </View>
-      <OptionChips options={ex.options} selected={sel} answer={ex.answer} status={status} onPick={setSel} target />
+      <OptionChips options={ex.options} romans={romans} selected={sel} answer={ex.answer} status={status} onPick={setSel} target />
     </View>
   );
 }

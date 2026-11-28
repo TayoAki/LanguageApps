@@ -45,7 +45,7 @@ export function ChoiceView({ exercise: ex, status, setCheck }: ExerciseViewProps
         <PopIn>
           <Card style={{ alignItems: 'center', paddingVertical: 22, gap: 12 }}>
             {qItem ? (
-              <ItemTarget item={qItem} variant="hero" size="lg" />
+              <ItemTarget item={qItem} variant="hero" size="lg" context="question" />
             ) : ex.questionIsTarget ? (
               <TargetText text={ex.question} roman={ex.questionRoman} size="lg" />
             ) : (
@@ -77,7 +77,7 @@ export function ChoiceView({ exercise: ex, status, setCheck }: ExerciseViewProps
               }
             >
               {customOptions && it ? (
-                <ItemTarget item={it} variant="compact" />
+                <ItemTarget item={it} variant="compact" context="option" />
               ) : ex.optionsAreTarget ? (
                 <TargetText text={opt} roman={it?.roman} size="sm" center={false} />
               ) : (
@@ -104,7 +104,7 @@ export function PictureView({ exercise: ex, status, setCheck }: ExerciseViewProp
       <Txt variant="h1">{ex.prompt}</Txt>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, justifyContent: 'center' }}>
         {ex.say ? <SpeakerButton text={ex.say} size="sm" /> : null}
-        {qItem ? <ItemTarget item={qItem} variant="hero" size="lg" /> : <TargetText text={ex.question} roman={ex.questionRoman} size="lg" />}
+        {qItem ? <ItemTarget item={qItem} variant="hero" size="lg" context="question" /> : <TargetText text={ex.question} roman={ex.questionRoman} size="lg" />}
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between' }}>
         {ex.options.map((o, i) => {

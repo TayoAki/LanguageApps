@@ -68,7 +68,8 @@ export function SpokenForm({ data, status, setCheck, complete, speak }: CustomEx
             const answer = data.options[data.answer];
             const correct = sel === data.answer;
             if (correct && canSpeak(answer)) speak(answer);
-            return { correct, answer };
+            // `say` gives the feedback sheet an audio button for the natural spoken form.
+            return { correct, answer, say: answer };
           },
     );
   }, [valid, sel, data, setCheck, speak]);

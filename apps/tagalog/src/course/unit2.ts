@@ -62,8 +62,8 @@ export const unit2: Unit = {
           emoji: '👩',
           note: 'Many families just say Mama, Mommy or Ma.',
           variants: [
-            { label: 'Also heard', text: 'Mama' },
-            { label: 'Also heard', text: 'Inay' },
+            { label: 'Or', text: 'Mama' },
+            { label: 'Or', text: 'Inay' },
           ],
         },
         {
@@ -73,8 +73,8 @@ export const unit2: Unit = {
           emoji: '👨',
           note: 'Many families just say Papa, Daddy or Pa.',
           variants: [
-            { label: 'Also heard', text: 'Papa' },
-            { label: 'Also heard', text: 'Itay' },
+            { label: 'Or', text: 'Papa' },
+            { label: 'Or', text: 'Itay' },
           ],
         },
         {

@@ -4,8 +4,8 @@ import type { Unit } from '@langapps/engine';
 export const unit2: Unit = {
   id: 'u2',
   title: 'Keep it going',
-  place: 'The kitchen table',
-  emoji: '☕',
+  place: 'The living room',
+  emoji: '🛋️',
   color: '#2F6FDB',
   guide: {
     intro:

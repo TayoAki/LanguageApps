@@ -2,14 +2,14 @@
 
 Six free, gamified language apps on one shared engine. Each is a separate App Store product with its own brand, mascot, course and practice tools:
 
-| App | Language | Folder |
-|---|---|---|
-| ASL app (name in `apps/asl/app.json`) | American Sign Language | `apps/asl` |
-| **Bora** | Brazilian Portuguese | `apps/portuguese` |
-| **Tara** | Tagalog | `apps/tagalog` |
-| **Đi Thôi** | Vietnamese (Southern) | `apps/vietnamese` |
-| **Yalla** | Spoken Levantine Arabic | `apps/arabic` |
-| **Gaja** | Korean | `apps/korean` |
+| App | Language | Mascot | Language-specific tools | Folder |
+|---|---|---|---|---|
+| **Signpal** | American Sign Language | Mallow the bunny | Sign cards, fingerspelling reader, camera mirror, alphabet & your name | `apps/asl` |
+| **Bora** | Brazilian Portuguese | Caju the capybara | "How Brazilians really say it" drills, Fala de verdade | `apps/portuguese` |
+| **Tara** | Tagalog (with Taglish) | Bibo the tarsier | Make-it-polite (po/opo) drills, Verb builder | `apps/tagalog` |
+| **Đi Thôi** | Southern Vietnamese | Mít the cat | Tone-pick drills, Tone gym, Hanoi variants | `apps/vietnamese` |
+| **Yalla** | Spoken Levantine Arabic | Fustu the golden hamster | Script + Arabizi matching, Letter sounds | `apps/arabic` |
+| **Gaja** | Korean | Bori the tiger cub | Hangul block builder, speech-level switch, Hangul lab | `apps/korean` |
 
 **The wedge:** the fastest way to your first real conversation with your person (your Lola, your partner's family, your Deaf son), in the way they actually talk. Three minutes a day. No paywall, no ads, no account, no energy limits. Every lesson ends with a "use it today" mission, and real-life wins become shareable cards. Full spec: [`docs/PRODUCT.md`](docs/PRODUCT.md). Research: [`docs/research/`](docs/research/).
 
@@ -54,6 +54,14 @@ npm run typecheck
 
 `npm test` runs the engine's logic tests and validates every course: ids, answer indexes, missions and review references. To check one course, run `cd packages/engine && npx vitest run test/courses.test.ts -t korean`.
 
+### Store readiness
+
+```bash
+node scripts/check-store-ready.mjs
+```
+
+This checks every app against the App Store and Play basics: bundle ids, export compliance, privacy manifest, no background audio, camera purpose string, a 1024² icon with no alpha channel, adaptive icons, splash, privacy page, listing length limits and 1290×2796 screenshots.
+
 ### Visual QA in the browser
 
 ```bash
@@ -65,6 +73,12 @@ node scripts/qa-web.cjs /tmp/korean-web screenshots/korean --scale=2
 ```
 
 This clicks through onboarding, a full lesson (every exercise type), lesson complete, streak, home, practice, quests, profile, settings, share and the unit guide. It saves a screenshot of each and prints any runtime errors.
+
+To export, run QA, capture hi-res screens and compose App Store screenshots in one step (captions come from `store/screenshots.json`), run:
+
+```bash
+scripts/store-pipeline.sh korean
+```
 
 ## Ship to the App Store and Google Play
 

@@ -131,6 +131,8 @@ export interface FillExercise extends BaseExercise {
   /** English translation of the whole sentence. */
   translation?: string;
   options: string[];
+  /** Romanization for each option (same order), shown under the script when romanization is on. */
+  optionsRoman?: string[];
   answer: number;
   /** Full sentence for audio after answering. */
   say?: string;
@@ -174,6 +176,8 @@ export interface DialogueExercise extends BaseExercise {
   scene: string;
   lines: DialogueLine[];
   options: string[];
+  /** Romanization for each option (same order), shown under the script when romanization is on. */
+  optionsRoman?: string[];
   answer: number;
 }
 
@@ -433,6 +437,8 @@ export interface AppConfig {
   };
   /** Custom exercise components keyed by `CustomExercise.kind`. */
   customExercises?: Record<string, ComponentType<CustomExerciseProps<any>>>;
+  /** Custom exercise kinds that grade themselves via `complete()`; the Check button is hidden for them. */
+  selfCompletingExercises?: string[];
   /** Extra tools in the Practice tab. */
   practiceTools?: PracticeTool[];
   /** Bundled audio keyed by the exact text spoken. Falls back to text-to-speech. */
@@ -441,7 +447,7 @@ export interface AppConfig {
    * Custom rendering of an item's target side (ASL sign cards, fingerspelling).
    * `hero` is the big intro/question card, `compact` is an option button or list row.
    */
-  renderTarget?: (item: Item, variant: 'hero' | 'compact') => ReactNode;
+  renderTarget?: (item: Item, variant: 'hero' | 'compact', context?: 'intro' | 'question' | 'option' | 'feedback' | 'list') => ReactNode;
   /** Label used when an item is an answer option (default: `item.text`). */
   targetLabel?: (item: Item) => string;
   /** Credits shown in Settings > About (fonts, images, data sources). */

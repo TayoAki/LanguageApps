@@ -53,8 +53,8 @@ export const unit4: Unit = {
           emoji: '🏃',
           note: 'This app’s name! Use it for anything: “Tara, kain tayo!” (Come on, let’s eat!)',
           variants: [
-            { label: 'Also heard', text: 'Tara na!' },
-            { label: 'Also heard', text: 'Tayo na!' },
+            { label: 'Or', text: 'Tara na!' },
+            { label: 'Or', text: 'Tayo na!' },
           ],
         },
         {
@@ -73,7 +73,7 @@ export const unit4: Unit = {
           register: 'casual',
           note: 'Lang (just) softens it. “Saglit lang” means the same.',
           variants: [
-            { label: 'Also heard', text: 'Saglit lang.' },
+            { label: 'Or', text: 'Saglit lang.' },
             { label: 'Polite', text: 'Sandali lang po.' },
           ],
         },
@@ -159,7 +159,7 @@ export const unit4: Unit = {
           emoji: '🤲',
           register: 'polite',
           note: 'Jeepney teamwork. You’ll pass other people’s fares too.',
-          variants: [{ label: 'Also heard', text: 'Paabot po.' }],
+          variants: [{ label: 'Or', text: 'Paabot po.' }],
         },
         {
           id: 'para-po',
@@ -242,8 +242,8 @@ export const unit4: Unit = {
           meaning: 'Text me',
           emoji: '💬',
           register: 'casual',
-          note: 'Taglish: i- + an English verb. Also heard: “Text mo ako.”',
-          variants: [{ label: 'Also heard', text: 'Text mo ako.' }],
+          note: 'Taglish: i- + an English verb, like i-text, i-check, i-share.',
+          variants: [{ label: 'Or', text: 'Text mo ako.' }],
         },
         {
           id: 'nag-text-ako',
@@ -260,7 +260,7 @@ export const unit4: Unit = {
           emoji: '💙',
           register: 'casual',
           note: 'The everyday Filipino goodbye. Also “Ingat ka!” To elders: “Ingat po kayo!”',
-          variants: [{ label: 'Also heard', text: 'Ingat ka!' }],
+          variants: [{ label: 'Or', text: 'Ingat ka!' }],
         },
         {
           id: 'uuwi-na-ako',
@@ -370,7 +370,7 @@ export const unit4: Unit = {
           emoji: '🤨',
           register: 'casual',
           note: 'The casual “what?” With elders, always “Ano po?” or just “Po?”',
-          variants: [{ label: 'Also heard', text: 'Ha?' }],
+          variants: [{ label: 'Or', text: 'Ha?' }],
         },
       ],
       exercises: [

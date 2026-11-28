@@ -73,7 +73,7 @@ export const unit6: Unit = {
           text: 'pão na chapa',
           meaning: 'buttered toasted roll',
           emoji: '🍞',
-          note: 'A French roll, buttered and pressed on the griddle. A São Paulo classic with a pingado (coffee with milk).',
+          note: 'A French roll, buttered and pressed on the griddle. A São Paulo classic with a pingado (coffee with a splash of milk).',
         },
         {
           id: 'pra-viagem',

@@ -49,7 +49,7 @@ export const unit1: Unit = {
           note: 'A friendly salute. Plenty of people also just wave hi, and that’s fine too.',
           sign: {
             handshape: 'Flat hand (B), fingers together',
-            location: 'Forehead, fingertips near its side',
+            location: 'Forehead, fingertips near your temple',
             movement: 'Out and away from your head, like a small salute',
             palm: 'Faces forward, away from you',
             face: 'Smile and make eye contact',

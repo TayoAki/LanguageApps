@@ -1,0 +1,12 @@
+{
+  "background": "#0BA5A4",
+  "background2": "#05605F",
+  "text": "#FFFFFF",
+  "shots": [
+    { "file": "home", "caption": "Talk with Teta, Levantine style", "sub": "A real phrase to use with family every day" },
+    { "file": "lesson-intro", "caption": "Arabic script and Arabizi, together", "sub": "Read it, hear it, say it" },
+    { "file": "lesson-match", "caption": "Kifak or kifik? Get it right", "sub": "Talk to men and women the right way" },
+    { "file": "lesson-complete", "caption": "A real-life mission every lesson", "sub": "Use it with your family today" },
+    { "file": "streak-celebration", "caption": "Free. No ads. No account.", "sub": "No hearts, no energy limits, no paywall" }
+  ]
+}

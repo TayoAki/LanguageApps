@@ -29,7 +29,7 @@ export function SpeakView({ exercise: ex }: ExerciseViewProps<SpeakExercise>) {
       <Txt variant="h1">{ex.prompt ?? (sign ? 'Sign it yourself' : 'Say it out loud')}</Txt>
       <PopIn>
         <Card style={{ alignItems: 'center', paddingVertical: 24, gap: 12 }}>
-          <ItemTarget item={item} variant="hero" size="lg" />
+          <ItemTarget item={item} variant="hero" size="lg" context="question" />
           <Txt variant="h3" muted center>
             {item.meaning}
           </Txt>

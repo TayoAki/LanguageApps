@@ -122,10 +122,20 @@ export function TargetText({
 }
 
 /** Renders an item's target side: the app's custom renderer (ASL) or text + romanization. */
-export function ItemTarget({ item, variant = 'hero', size }: { item: Item; variant?: 'hero' | 'compact'; size?: keyof typeof TARGET_SIZES }) {
+export function ItemTarget({
+  item,
+  variant = 'hero',
+  size,
+  context,
+}: {
+  item: Item;
+  variant?: 'hero' | 'compact';
+  size?: keyof typeof TARGET_SIZES;
+  context?: 'intro' | 'question' | 'option' | 'feedback' | 'list';
+}) {
   const { config } = useApp();
   if (config.renderTarget) {
-    const custom = config.renderTarget(item, variant);
+    const custom = config.renderTarget(item, variant, context);
     if (custom) return <>{custom}</>;
   }
   return <TargetText text={item.text} roman={item.roman} size={size ?? (variant === 'hero' ? 'hero' : 'md')} />;

@@ -1,0 +1,12 @@
+{
+  "background": "#6D4AFF",
+  "background2": "#3A1FB8",
+  "text": "#FFFFFF",
+  "shots": [
+    { "file": "home", "caption": "Learn to sign for your person", "sub": "A real sign to use with them every day" },
+    { "file": "lesson-intro", "caption": "Every sign, step by step", "sub": "Handshape, where, movement, palm and face" },
+    { "file": "lesson-choice", "caption": "Read signs, not English words", "sub": "Practice that builds real understanding" },
+    { "file": "lesson-complete", "caption": "A real-life mission every lesson", "sub": "Use it with them today" },
+    { "file": "streak-celebration", "caption": "Free. No ads. No limits.", "sub": "No hearts, no energy, no paywall" }
+  ]
+}

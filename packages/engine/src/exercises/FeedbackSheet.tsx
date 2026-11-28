@@ -5,7 +5,8 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { useApp } from '../AppContext';
 import { canSpeak } from '../audio/audio';
-import { SpeakerButton } from '../components/learning';
+import { ItemTarget, SpeakerButton } from '../components/learning';
+import type { Item } from '../types';
 import { Button, IconButton } from '../components/primitives';
 import { shade } from '../theme/theme';
 
@@ -18,10 +19,13 @@ export function FeedbackSheet({
   say,
   onContinue,
   onShare,
+  answerItem,
 }: {
   correct: boolean;
   title: string;
   answer?: string;
+  /** Show the correct answer as this item's compact card (e.g. an ASL sign card). */
+  answerItem?: Item;
   explain?: string;
   say?: string | null;
   onContinue: () => void;
@@ -63,10 +67,16 @@ export function FeedbackSheet({
           {say && canSpeak(say) ? <SpeakerButton text={say} size="sm" color={correct ? t.colors.success : t.colors.danger} /> : null}
           {onShare ? <IconButton name="share-outline" label="Share this phrase" color={fg} size={22} onPress={onShare} /> : null}
         </View>
-        {!correct && answer ? (
-          <View>
+        {!correct && (answer || answerItem) ? (
+          <View style={{ gap: 4 }}>
             <Text style={{ fontFamily: t.fonts.bold, fontSize: 14, color: fg, opacity: 0.85 }}>Correct answer:</Text>
-            <Text style={{ fontFamily: t.fonts.heavy, fontSize: 19, color: fg, writingDirection: rtl ? 'rtl' : 'ltr', textAlign: rtl ? 'right' : 'left' }}>{answer}</Text>
+            {answerItem && config.renderTarget ? (
+              <View style={{ backgroundColor: t.colors.surface, borderRadius: 14, padding: 10 }}>
+                <ItemTarget item={answerItem} variant="compact" context="feedback" />
+              </View>
+            ) : (
+              <Text style={{ fontFamily: t.fonts.heavy, fontSize: 19, color: fg, writingDirection: rtl ? 'rtl' : 'ltr', textAlign: rtl ? 'right' : 'left' }}>{answer}</Text>
+            )}
           </View>
         ) : null}
         {explain ? <Text style={{ fontFamily: t.fonts.medium, fontSize: 15, lineHeight: 21, color: fg }}>{explain}</Text> : null}

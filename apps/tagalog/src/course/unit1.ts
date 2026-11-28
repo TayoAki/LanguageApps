@@ -149,7 +149,7 @@ export const unit1: Unit = {
           emoji: '✅',
           register: 'polite',
           note: 'Yes for elders. A plain “oo” to Lola can sound disrespectful.',
-          variants: [{ label: 'Also heard', text: 'Oho.' }],
+          variants: [{ label: 'Less formal', text: 'Oho.' }],
         },
         {
           id: 'oo',
@@ -268,7 +268,7 @@ export const unit1: Unit = {
           emoji: '🚪',
           register: 'polite',
           note: 'How you say bye to elders, often with a mano. Aalis = will leave.',
-          variants: [{ label: 'Also heard', text: 'Mauna na po ako.' }],
+          variants: [{ label: 'Or', text: 'Mauna na po ako.' }],
         },
         {
           id: 'ingat-po-kayo',
@@ -455,7 +455,7 @@ export const unit1: Unit = {
           emoji: '👂',
           register: 'polite',
           note: 'The polite “what?” Just “Po?” with a rising voice works too.',
-          variants: [{ label: 'Also heard', text: 'Po?' }],
+          variants: [{ label: 'Or', text: 'Po?' }],
         },
         {
           id: 'ano-po-ang-ibig-sabihin-niyan',

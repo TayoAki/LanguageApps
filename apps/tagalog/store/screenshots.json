@@ -1,0 +1,12 @@
+{
+  "background": "#2A62F0",
+  "background2": "#1E47AD",
+  "text": "#FFFFFF",
+  "shots": [
+    { "file": "home", "caption": "Talk to Lola tonight", "sub": "A real phrase to use with family every day" },
+    { "file": "lesson-custom", "caption": "Po and opo, done right", "sub": "Turn casual into respectful in one tap" },
+    { "file": "lesson-intro", "caption": "Real Taglish, clearly marked", "sub": "How Filipino families actually talk" },
+    { "file": "lesson-complete", "caption": "Use it today with family", "sub": "Every lesson ends with a real-life mission" },
+    { "file": "streak-celebration", "caption": "Free. No ads. No account.", "sub": "No hearts, no energy limits, no paywall" }
+  ]
+}

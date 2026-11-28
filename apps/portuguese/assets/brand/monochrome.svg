@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><svg x="212" y="200" width="600" height="600" viewBox="0 0 200 200">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+      <rect width="200" height="200" fill="white"/>
+      <rect x="42" y="40" width="116" height="98" rx="40" fill="none" stroke="black" stroke-width="4"/>
+      <circle cx="100" cy="33" r="20.5" fill="black"/>
+      <circle cx="100" cy="33" r="17" fill="white"/>
+      <path d="M101 16 C106 5 118 3 124 11 C117 18 108 19 101 16 Z" fill="white"/>
+      <circle cx="75" cy="82" r="7.5" fill="black"/>
+      <circle cx="125" cy="82" r="7.5" fill="black"/>
+      <rect x="79" y="92" width="42" height="15" rx="7.5" fill="black"/>
+      <path d="M100 108 L100 114 M88 114 Q94 121 100 114 Q106 121 112 114" stroke="black" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="80" cy="150" r="10.5" fill="none" stroke="black" stroke-width="3"/>
+      <circle cx="120" cy="150" r="10.5" fill="none" stroke="black" stroke-width="3"/>
+    </mask>
+  </defs>
+  <g mask="url(#cut)" fill="#FFFFFF">
+    <ellipse cx="58" cy="45" rx="10" ry="9"/><ellipse cx="142" cy="45" rx="10" ry="9"/>
+    <ellipse cx="100" cy="155" rx="60" ry="40"/>
+    <ellipse cx="70" cy="192" rx="17" ry="7"/><ellipse cx="130" cy="192" rx="17" ry="7"/>
+    <rect x="42" y="40" width="116" height="98" rx="40"/>
+    <circle cx="80" cy="150" r="9"/><circle cx="120" cy="150" r="9"/>
+    <circle cx="100" cy="33" r="17"/>
+    <path d="M101 16 C106 5 118 3 124 11 C117 18 108 19 101 16 Z"/>
+  </g>
+</svg></svg>

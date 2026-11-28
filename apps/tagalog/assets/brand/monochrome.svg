@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><g transform="translate(162 225) scale(3.5)"><defs>
+<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+  <rect width="200" height="200" fill="#000"/>
+  <g fill="#fff">
+    <ellipse cx="0" cy="0" rx="24" ry="30" transform="translate(44 48) rotate(-28)"/>
+    <ellipse cx="0" cy="0" rx="24" ry="30" transform="translate(156 48) rotate(28)"/>
+    <circle cx="100" cy="88" r="62"/>
+  </g>
+  <g fill="#000">
+    <circle cx="74" cy="88" r="23"/><circle cx="126" cy="88" r="23"/>
+    <path d="M94 109 Q100 105 106 109 Q103 115 100 115 Q97 115 94 109 Z"/>
+  </g>
+  <g fill="#fff"><circle cx="74" cy="89" r="12"/><circle cx="126" cy="89" r="12"/></g>
+</mask></defs><rect width="200" height="200" fill="#FFFFFF" mask="url(#cut)"/></g></svg>

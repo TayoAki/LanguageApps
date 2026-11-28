@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "Signpal",
+    "slug": "signpal",
+    "version": "1.0.0",
+    "scheme": "signpal",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F8F6FF",
+    "ios": {
+      "bundleIdentifier": "com.tayoaki.asl",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false },
+      "privacyManifests": {
+        "NSPrivacyAccessedAPITypes": [
+          { "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults", "NSPrivacyAccessedAPITypeReasons": ["CA92.1"] }
+        ]
+      }
+    },
+    "android": {
+      "package": "com.tayoaki.asl",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#6D4AFF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": { "favicon": "./assets/favicon.png", "bundler": "metro" },
+    "plugins": [
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 200, "resizeMode": "contain", "backgroundColor": "#6D4AFF" }],
+      "expo-font",
+      ["expo-audio", { "recordAudioAndroid": false, "enableBackgroundPlayback": false }],
+      ["expo-notifications", { "color": "#6D4AFF" }],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Mirror practice shows your front camera so you can watch your own signing. Nothing is recorded or saved.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
+        }
+      ]
+    ]
+  }
+}

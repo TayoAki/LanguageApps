@@ -3,7 +3,7 @@
  * Clicks through an app's web export and screenshots every main screen.
  *
  *   npx expo export --platform web --output-dir /tmp/dist   (inside apps/<app>)
- *   node scripts/qa-web.cjs /tmp/dist ./screenshots/<app> [--scale 2]
+ *   node scripts/qa-web.cjs /tmp/dist ./screenshots/<app> [--scale=2] [--viewport=430x932]
  *
  * Flow: welcome → onboarding → first lesson (answers every exercise) → lesson complete →
  * streak → home → practice → quests → profile → settings → share → unit guide.
@@ -16,6 +16,7 @@ const { chromium } = require('playwright');
 
 const [distDir, outDir] = process.argv.slice(2);
 const scale = Number((process.argv.find((a) => a.startsWith('--scale=')) || '--scale=1').split('=')[1]);
+const [vw, vh] = (process.argv.find((a) => a.startsWith('--viewport=')) || '--viewport=390x844').split('=')[1].split('x').map(Number);
 if (!distDir || !outDir) {
   console.error('usage: node scripts/qa-web.cjs <distDir> <outDir> [--scale=2]');
   process.exit(2);
@@ -42,7 +43,7 @@ function serve(root) {
   const server = await serve(path.resolve(distDir));
   const port = server.address().port;
   const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: scale });
+  const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: scale });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
@@ -158,10 +159,30 @@ function serve(root) {
         await click('[data-testid="lesson-check"]');
         continue;
       }
-      // Custom exercise or something we don't know: try Check, else dump a screenshot.
+      // A language-specific (custom) exercise: tap its buttons one by one until Check
+      // enables or the exercise finishes itself, then submit.
       if (await has('[data-testid="lesson-check"]')) {
-        await shot('lesson-unknown-step');
-        throw new Error('Unknown lesson step (custom exercise?)');
+        if (!seen.has('custom')) {
+          seen.add('custom');
+          await shot('lesson-custom');
+        }
+        const buttons = page.locator('[role="button"]:visible:not([aria-label="Leave lesson"]):not([data-testid^="lesson-"]):not([aria-label^="Play audio"])');
+        const total = Math.min(await buttons.count(), 24);
+        let progressed = false;
+        for (let b = 0; b < total && !progressed; b++) {
+          await buttons.nth(b).click({ timeout: 2000 }).catch(() => undefined);
+          await page.waitForTimeout(200);
+          if (await has('[data-testid="feedback-continue"]')) progressed = true;
+          else if (await has('[data-testid="lesson-check"]:not([aria-disabled="true"])')) {
+            await click('[data-testid="lesson-check"]');
+            progressed = true;
+          }
+        }
+        if (!progressed) {
+          await shot('lesson-stuck');
+          throw new Error('Could not answer a custom exercise');
+        }
+        continue;
       }
     }
     if (!finished) throw new Error('Lesson did not finish');

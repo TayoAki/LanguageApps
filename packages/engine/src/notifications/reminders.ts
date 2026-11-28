@@ -4,6 +4,7 @@ import * as Notifications from 'expo-notifications';
 import { addDays, dayKey, parseDay } from '../logic/dates';
 
 let handlerSet = false;
+const CHANNEL = 'daily-reminder';
 
 export function setupNotificationHandler() {
   if (handlerSet || Platform.OS === 'web') return;
@@ -74,6 +75,12 @@ export async function scheduleReminders(plan: ReminderPlan): Promise<void> {
   try {
     await Notifications.cancelAllScheduledNotificationsAsync();
     if (!plan.enabled || !(await notificationsGranted())) return;
+    if (Platform.OS === 'android') {
+      await Notifications.setNotificationChannelAsync(CHANNEL, {
+        name: 'Daily reminder',
+        importance: Notifications.AndroidImportance.DEFAULT,
+      });
+    }
     const now = new Date();
     const today = dayKey(now);
     for (let i = 0; i < 7; i++) {
@@ -83,8 +90,8 @@ export async function scheduleReminders(plan: ReminderPlan): Promise<void> {
       const dayIndex = Math.floor(date.getTime() / 86_400_000);
       const body = plan.bodies.length ? plan.bodies[dayIndex % plan.bodies.length] : 'Time for a quick lesson!';
       await Notifications.scheduleNotificationAsync({
-        content: { title: plan.title, body: fill(body, { ...plan, streak: plan.streak + (plan.doneToday ? 0 : 0) }) },
-        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date },
+        content: { title: plan.title, body: fill(body, plan) },
+        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date, channelId: CHANNEL },
       });
     }
   } catch {

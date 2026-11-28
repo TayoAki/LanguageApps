@@ -1,0 +1,25 @@
+{
+  "name": "language-apps",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Six free, gamified language-learning apps (ASL, Brazilian Portuguese, Tagalog, Vietnamese, spoken Arabic, Korean) built on one shared Expo engine.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test -w @langapps/engine",
+    "validate": "node scripts/validate-courses.mjs",
+    "web:asl": "npm run web -w @langapps/asl",
+    "web:portuguese": "npm run web -w @langapps/portuguese",
+    "web:tagalog": "npm run web -w @langapps/tagalog",
+    "web:vietnamese": "npm run web -w @langapps/vietnamese",
+    "web:arabic": "npm run web -w @langapps/arabic",
+    "web:korean": "npm run web -w @langapps/korean"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "@types/react": "~19.3.0"
+  }
+}
